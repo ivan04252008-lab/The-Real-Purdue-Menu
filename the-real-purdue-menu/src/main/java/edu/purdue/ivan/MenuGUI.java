@@ -130,6 +130,13 @@ public class MenuGUI {
                 }
 
                 // Going to create a try catch block for the items that are going to show
+                try {
+                    this.foodItems = App.fetchMenu(selectedLocation, year, month, day);
+                } catch (IOException | InterruptedException ex) {
+                    textArea.setText("Error fetching menu data. Please try again later.");
+                    ex.printStackTrace();
+                    return;
+                }
 
                 System.out.println("Selected Location: " + selectedLocation);
 
