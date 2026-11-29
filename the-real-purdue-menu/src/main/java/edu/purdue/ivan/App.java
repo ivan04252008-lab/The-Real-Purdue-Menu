@@ -16,37 +16,32 @@ public class App
 {
     public static void main( String[] args ) throws IOException
     {
-        // Create an HTTP client
+        // create a new instance of the MenuGUI class and pass in an empty ArrayList of FoodItem objects
         System.out.println("Program started");
-        HttpClient client = HttpClient.newHttpClient();
+        new MenuGUI(new ArrayList<>());
+    }
 
-        // Create an HTTP request to the Purdue HFS API for the Earhart location on 2026-11-30
+    public static ArrayList<FoodItem> fetchMenu (
+        String location, int year, int month, int day) throws IOException, InterruptedException {
+        String url = "https://api.hfs.purdue.edu/menus/v2/locations/" +
+            location + "/" + year + "-" +
+            String.format("%02d", month) +
+            "-" + String.format("%02d", day);
+        HttpClient client = HttpClient.newHttpClient();
         HttpRequest request = HttpRequest.newBuilder()
-            .uri(URI.create("https://api.hfs.purdue.edu/menus/v2/locations/Earhart/2026-11-30"))
+            .uri(URI.create(url))
             .GET()
             .build();
-        HttpResponse<String> response = null;
-
-        // Send the request and get the response
-        try {
-            System.out.println("Sending request");
-            response = client.send(request,
-                HttpResponse.BodyHandlers.ofString());
-            System.out.println("Status Code: " + response.statusCode());
-            System.out.println("Request sent successfully.");
-        } catch (IOException | InterruptedException e) {
-            e.printStackTrace();
-        }
-        // Create a list to hold the food items
+        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
         ArrayList<FoodItem> foodItems = new ArrayList<>();
         // Create an ObjectMapper to parse the JSON response
         ObjectMapper objectMapper = new ObjectMapper();
         // Parse the JSON response into a JsonNode object
         JsonNode root = objectMapper.readTree(response.body());
 
-        JsonNode location = root.get("Location");
+        JsonNode locationNode = root.get("Location");
         JsonNode meals = root.get("Meals");
-        // Loop through the meals, stations, and items to extract the relevant information
+
         for (int i = 0; i < meals.size(); i++) {
             JsonNode meal = meals.get(i);
             JsonNode mealName = meal.get("Name");
@@ -81,17 +76,11 @@ public class App
                         
                     }
                     // Create a new FoodItem object and add it to the foodItems list
-                    foodItems.add(new FoodItem(itemName.asText(), location.asText(), mealName.asText(), tags));
+                    foodItems.add(new FoodItem(itemName.asText(), locationNode.asText(), mealName.asText(), tags));
                 }
             }
         }
-        for (FoodItem foodItem : foodItems) {
-            System.out.println(foodItem.getName());
-            System.out.println(foodItem.getLocation());
-            System.out.println(foodItem.getMeal());
-            System.out.println(foodItem.getTags());
-        }
-        new MenuGUI(foodItems);
-
+        return foodItems;
     }
 }
+
