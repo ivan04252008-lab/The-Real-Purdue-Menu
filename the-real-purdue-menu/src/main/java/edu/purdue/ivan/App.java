@@ -91,6 +91,7 @@ public class App
             System.out.println(foodItem.getMeal());
             System.out.println(foodItem.getTags());
         }
+        new MenuGUI(foodItems);
 
     }
 }
