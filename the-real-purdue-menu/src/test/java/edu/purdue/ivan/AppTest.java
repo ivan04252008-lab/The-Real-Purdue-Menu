@@ -1,6 +1,8 @@
 package edu.purdue.ivan;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.assertEquals;
+
+import java.util.ArrayList;
 
 import org.junit.Test;
 
@@ -13,8 +15,15 @@ public class AppTest
      * Rigorous Test :-)
      */
     @Test
-    public void shouldAnswerWithTrue()
+    public void theName()
     {
-        assertTrue( true );
+        ArrayList<String> tags = new ArrayList<>();
+        tags.add("Eggs");
+        tags.add("Dairy");
+        FoodItem foodItem = new FoodItem("Scrambled Eggs", "Earhart", "Breakfast", tags);
+        assertEquals("Scrambled Eggs", foodItem.getName());
+        assertEquals("Earhart", foodItem.getLocation());
+        assertEquals("Breakfast", foodItem.getMeal());
+        assertEquals(2, foodItem.getTags().size());
     }
 }
