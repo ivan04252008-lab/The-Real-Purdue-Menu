@@ -87,12 +87,12 @@ public class MenuGUI {
                 }
                 
                 System.out.println("Selected Tags: " + selectedTags);
-
+                // Checks if the location is selected
                 if (selectedLocation.equals("Select a location") ) {
                     textArea.setText("No location selected. Please select a location from the dropdown menu.");
                     return;
                 }
-
+                // Checks if the date is filled out
                 if (yearField.getText().isEmpty() ||
                     monthField.getText().isEmpty() ||
                     dayField.getText().isEmpty()) {
@@ -103,13 +103,13 @@ public class MenuGUI {
                 int year;
                 int month;
                 int day;
-
+                // Checks if the date is a valid date
                 try {
                     year = Integer.parseInt(yearField.getText());
                     month = Integer.parseInt(monthField.getText());
                     day = Integer.parseInt(dayField.getText());
-
-                    if (year < 2000 || year > 2030) {
+                    // Simple way of checking for dates
+                    if (year < 2000 || year > 2027) {
                         textArea.setText("Invalid year. Please enter a valid year inbetween 2000 up to current year.");
                         return;
                     }
@@ -180,7 +180,7 @@ public class MenuGUI {
                 filterPanel.add(checkBox);
                 checkBoxes.add(checkBox);
             }
-
+            // Created JPanel to be placed above for polished look
             JPanel searchPanel = new JPanel();
             searchPanel.add(locationLabel);
             searchPanel.add(locationBox);
@@ -189,7 +189,7 @@ public class MenuGUI {
             searchPanel.add(monthField);
             searchPanel.add(dayField);
             
-
+            // Polish look with the BorderLayout
             panel.add(filterContainer, BorderLayout.EAST);
             panel.add(searchPanel, BorderLayout.NORTH);
 

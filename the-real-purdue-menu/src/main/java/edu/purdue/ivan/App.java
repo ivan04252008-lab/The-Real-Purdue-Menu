@@ -8,10 +8,6 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.util.ArrayList;
 
-/**
- * Hello world!
- *
- */
 public class App 
 {
     public static void main( String[] args ) throws IOException
@@ -20,14 +16,18 @@ public class App
         System.out.println("Program started");
         new MenuGUI(new ArrayList<>());
     }
-
+    // Create a method to fetch the menu data from the Purdue Dining API
     public static ArrayList<FoodItem> fetchMenu (
         String location, int year, int month, int day) throws IOException, InterruptedException {
+        
+        // Construct the URL for the API request
         String url = "https://api.hfs.purdue.edu/menus/v2/locations/" +
             location + "/" + year + "-" +
             String.format("%02d", month) +
             "-" + String.format("%02d", day);
+        // Create an HttpClient to send the request
         HttpClient client = HttpClient.newHttpClient();
+        // The request being send
         HttpRequest request = HttpRequest.newBuilder()
             .uri(URI.create(url))
             .GET()
@@ -41,7 +41,7 @@ public class App
 
         JsonNode locationNode = root.get("Location");
         JsonNode meals = root.get("Meals");
-
+        // Loops through the entire response from the API to extract Items and 
         for (int i = 0; i < meals.size(); i++) {
             JsonNode meal = meals.get(i);
             JsonNode mealName = meal.get("Name");
@@ -80,6 +80,7 @@ public class App
                 }
             }
         }
+        // Returns the food item list
         return foodItems;
     }
 }

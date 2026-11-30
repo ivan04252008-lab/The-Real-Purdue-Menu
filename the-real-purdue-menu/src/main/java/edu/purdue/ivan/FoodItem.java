@@ -1,6 +1,6 @@
 package edu.purdue.ivan;
 import java.util.ArrayList;
-
+// Class to allow creation of objects to retrieve name, location, meal, and tags
 public class FoodItem {
     private String name;
     private String location;
