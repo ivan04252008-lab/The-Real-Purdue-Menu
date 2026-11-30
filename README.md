@@ -70,7 +70,7 @@ Features you haven't built yet but plan to (pull these from your
 
 - [ ] Search for food items by name
 - [ ] Display menus for seven consecutive days
-- [ ] Tell when the dining halls are closed
+- [x] Tell when the dining halls are closed
 - [ ] Track nutrition based on selected meals
 
 ## Author
