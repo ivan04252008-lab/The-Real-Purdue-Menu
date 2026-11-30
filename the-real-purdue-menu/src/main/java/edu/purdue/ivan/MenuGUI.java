@@ -139,20 +139,32 @@ public class MenuGUI {
                 }
 
                 System.out.println("Selected Location: " + selectedLocation);
-
+                ArrayList<String> expectedMeals = new ArrayList<>();
+                expectedMeals.add("Breakfast");
+                expectedMeals.add("Lunch");
+                expectedMeals.add("Dinner");
+                ArrayList<String> meals = new ArrayList<>();
                 textArea.setText("");
                 // Loop through the food items and display the ones that match the selected tags
                 for (FoodItem foodItem : this.foodItems) {
                     if (foodItem.getLocation().equals(selectedLocation) && 
                         (selectedTags.isEmpty() || foodItem.getTags().containsAll(selectedTags))) {
+                        if (!(meals.contains(foodItem.getMeal()))) {
+                            meals.add(foodItem.getMeal());
+                        }
                         textArea.append("Food Item: " + foodItem.getName() + "\n");
                         textArea.append("Location: " + foodItem.getLocation() + "\n");
                         textArea.append("Meal: " + foodItem.getMeal() + "\n");
                         textArea.append("Tags: " + foodItem.getTags() + "\n\n");
                     }
                 }
-
                 
+                for (String meal : expectedMeals) {
+                    if (!(meals.contains(meal))) {
+                        textArea.append("No menu of your selected tags for " + meal +
+                            " (if there is no selected boxes but this message still remains it means that the dining hall is closed for this meal)" + "\n");
+                    }
+                }
             });
 
             JFrame frame = new JFrame("Menu GUI");
